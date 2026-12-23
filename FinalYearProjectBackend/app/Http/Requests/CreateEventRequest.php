@@ -25,7 +25,9 @@ class CreateEventRequest extends FormRequest
     {
         // Define the validation rules for the fields that are set when a user attempts to create an event
         return [
-            //
+            'experiment_run_id' => ['required', 'integer', 'exists:experiment_runs,id'],
+            'event_type' => ['required', 'string', 'max:255'],
+            'payload' => ['required', 'array']
         ];
     }
 
@@ -36,7 +38,16 @@ class CreateEventRequest extends FormRequest
     public function messages(): array
     {
         // Create an array of custom error messages
-        $messages = [];
+        $messages = [
+            'experiment_run_id.required' => 'Experiment Run ID is a required field',
+            'experiment_run_id.integer' => 'Experiment Run ID must be an integer',
+            'experiment_run_id.exists' => 'The integer entered for Experiment Run ID must be the ID of a record in the experiment runs table',
+            'event_type.required' => 'Event Type is a required field',
+            'event_type.string' => 'Event Type must be an string',
+            'event_type.max' => 'Event type must be 255 characters or less',
+            'payload.required' => 'Payload is a required field',
+            'payload.json' => 'Payload must be an array'
+        ];
 
         // Return the error messages
         return $messages;
