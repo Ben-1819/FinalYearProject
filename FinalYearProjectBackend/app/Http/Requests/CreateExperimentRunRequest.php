@@ -25,7 +25,8 @@ class CreateExperimentRunRequest extends FormRequest
     {
         // Define the validation rules for creating an experiment run
         return [
-            //
+            'experiment_id' => ['required', 'integer', 'exists:experiments,id'],
+            'communication_method' => ['required', 'integer']
         ];
     }
 
@@ -37,7 +38,13 @@ class CreateExperimentRunRequest extends FormRequest
     public function messages(): array
     {
         // Create an array of error messages
-        $messages = [];
+        $messages = [
+            'experiment_id.required' => 'Experiment ID is a required field',
+            'experiment_id.integer' => 'Experiment ID must be an integer',
+            'experiment_id.exists' => 'Experiment ID must be the ID value for an existing record in the experiments table',
+            'communication_method.required' => 'Communication Method is a required field',
+            'communication_method.integer' => 'Communication Method must be an integer'
+        ];
 
         // Return the error messages
         return $messages;
