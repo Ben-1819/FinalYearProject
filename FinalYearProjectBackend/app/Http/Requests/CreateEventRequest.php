@@ -12,7 +12,8 @@ class CreateEventRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        // Allow the user to make the request
+        return true;
     }
 
     /**
@@ -22,8 +23,22 @@ class CreateEventRequest extends FormRequest
      */
     public function rules(): array
     {
+        // Define the validation rules for the fields that are set when a user attempts to create an event
         return [
             //
         ];
+    }
+
+    /**
+     * Define the error messages for if validation rules are not met
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        // Create an array of custom error messages
+        $messages = [];
+
+        // Return the error messages
+        return $messages;
     }
 }

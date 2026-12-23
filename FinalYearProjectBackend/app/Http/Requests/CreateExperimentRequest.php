@@ -12,7 +12,8 @@ class CreateExperimentRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        // Allow the user to make the request
+        return true;
     }
 
     /**
@@ -22,8 +23,23 @@ class CreateExperimentRequest extends FormRequest
      */
     public function rules(): array
     {
+        // Define the validation rules that apply when a user is creating an experiment
         return [
             //
         ];
+    }
+
+    /**
+     * Create custom error messages for if validation rules are not met
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        // Create an array of error messages
+        $messages = [];
+
+        // Return the error messages
+        return $messages;
     }
 }
